@@ -1,0 +1,582 @@
+
+import { useMemo, useState } from "react";
+import type { LucideIcon } from "lucide-react";
+import {
+  Activity,
+  AudioLines,
+  BarChart3,
+  Bot,
+  Brain,
+  BriefcaseBusiness,
+  CheckCircle2,
+  ChevronDown,
+  CircleHelp,
+  Clock3,
+  Code2,
+  Command,
+  Compass,
+  FileText,
+  FolderOpen,
+  GraduationCap,
+  Image,
+  LayoutDashboard,
+  Languages,
+  Mail,
+  Menu,
+  MessageSquare,
+  Plus,
+  Search,
+  Settings,
+  ShieldCheck,
+  Sparkles,
+  Workflow,
+  PhoneCall,
+  X,
+  Zap,
+} from "lucide-react";
+import "./App.css";
+
+type Agent = {
+  id: number;
+  name: string;
+  description: string;
+  category: string;
+  status: string;
+  icon: LucideIcon;
+  color: string;
+};
+
+const agents: Agent[] = [
+  {
+    id: 1,
+    name: "HL Researcher",
+    description: "Research topics and gather useful information.",
+    category: "Research",
+    status: "Ready",
+    icon: Compass,
+    color: "purple",
+  },
+  {
+    id: 2,
+    name: "HL Automation",
+    description: "Manage supported app and workflow automation.",
+    category: "Automation",
+    status: "Ready",
+    icon: Zap,
+    color: "orange",
+  },
+  {
+    id: 3,
+    name: "HL Memory",
+    description: "Organize conversation context and saved information.",
+    category: "Intelligence",
+    status: "Ready",
+    icon: Brain,
+    color: "pink",
+  },
+  {
+    id: 4,
+    name: "HL Creator",
+    description: "Create images and videos with AI services.",
+    category: "Creative",
+    status: "Ready",
+    icon: Image,
+    color: "blue",
+  },
+  {
+    id: 5,
+    name: "HL Translator",
+    description: "Translate text across multiple languages.",
+    category: "Language",
+    status: "Ready",
+    icon: Languages,
+    color: "green",
+  },
+  {
+    id: 6,
+    name: "HL Planner",
+    description: "Organize tasks, schedules and reminders.",
+    category: "Productivity",
+    status: "Ready",
+    icon: Clock3,
+    color: "orange",
+  },
+  {
+    id: 7,
+    name: "HL Security",
+    description: "Support privacy and security monitoring.",
+    category: "Security",
+    status: "Ready",
+    icon: ShieldCheck,
+    color: "green",
+  },
+  {
+    id: 8,
+    name: "HL Analyst",
+    description: "Analyze data and prepare useful reports.",
+    category: "Analytics",
+    status: "Ready",
+    icon: BarChart3,
+    color: "blue",
+  },
+  {
+    id: 9,
+    name: "HL Tutor",
+    description: "Learn concepts with guided explanations.",
+    category: "Education",
+    status: "Ready",
+    icon: GraduationCap,
+    color: "purple",
+  },
+  {
+    id: 10,
+    name: "HL Communicator",
+    description: "Assist with messages and email drafts.",
+    category: "Communication",
+    status: "Ready",
+    icon: Mail,
+    color: "pink",
+  },
+  {
+    id: 11,
+    name: "HL Audio",
+    description: "Work with supported audio processing tasks.",
+    category: "Media",
+    status: "Ready",
+    icon: AudioLines,
+    color: "orange",
+  },
+  {
+    id: 12,
+    name: "HL Documents",
+    description: "Work with PDF, Word, Excel and ZIP files.",
+    category: "Documents",
+    status: "Ready",
+    icon: FileText,
+    color: "blue",
+  },
+  {
+    id: 13,
+    name: "HL Workflow",
+    description: "Build and organize multi-step workflows.",
+    category: "Automation",
+    status: "Ready",
+    icon: Workflow,
+    color: "green",
+  },
+  {
+    id: 14,
+    name: "HL Business",
+    description: "Support business insights and reporting.",
+    category: "Business",
+    status: "Ready",
+    icon: BriefcaseBusiness,
+    color: "purple",
+  },
+  {
+    id: 15,
+    name: "HL Navigator",
+    description: "Assist with maps and journey planning.",
+    category: "Navigation",
+    status: "Ready",
+    icon: Compass,
+    color: "blue",
+  },
+  {
+    id: 16,
+    name: "HL System",
+    description: "Display application and system information.",
+    category: "System",
+    status: "Ready",
+    icon: Activity,
+    color: "green",
+  },
+  {
+    id: 17,
+    name: "HL Orchestrator",
+    description: "Coordinate tasks across available agents.",
+    category: "Management",
+    status: "Ready",
+    icon: Bot,
+    color: "pink",
+  },
+  {
+    id: 18,
+    name: "HL Call Assistant",
+    description: "Assist with consent-based call experiences.",
+    category: "Communication",
+    status: "Ready",
+    icon: PhoneCall,
+    color: "orange",
+  },
+];
+
+const navigation = [
+  { name: "Overview", icon: LayoutDashboard },
+  { name: "AI Chat", icon: MessageSquare },
+  { name: "AI Agents", icon: Bot },
+  { name: "My Files", icon: FolderOpen },
+];
+
+function App() {
+  const [activeNav, setActiveNav] = useState("Overview");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const filteredAgents = useMemo(() => {
+    const query = searchQuery.toLowerCase().trim();
+
+    if (!query) return agents;
+
+    return agents.filter(
+      (agent) =>
+        agent.name.toLowerCase().includes(query) ||
+        agent.description.toLowerCase().includes(query) ||
+        agent.category.toLowerCase().includes(query),
+    );
+  }, [searchQuery]);
+
+  const handleNavigation = (name: string) => {
+    setActiveNav(name);
+    setMobileOpen(false);
+
+    if (name === "AI Agents") {
+      document
+        .getElementById("agents-section")
+        ?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    if (name === "Overview") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <div className="app-shell">
+      {mobileOpen && (
+        <button
+          className="mobile-backdrop"
+          aria-label="Close sidebar"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+
+      <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}>
+        <div className="brand">
+          <div className="brand-icon">
+            <Command size={23} />
+          </div>
+          <div>
+            <h2>HL AI</h2>
+            <span>INTELLIGENCE PLATFORM</span>
+          </div>
+          <button
+            className="mobile-close"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close menu"
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        <div className="workspace">
+          <div className="workspace-icon">
+            <Sparkles size={19} />
+          </div>
+          <div className="workspace-info">
+            <strong>My Workspace</strong>
+            <span>Personal account</span>
+          </div>
+          <ChevronDown size={16} />
+        </div>
+
+        <div className="sidebar-label">WORKSPACE</div>
+
+        <nav className="main-nav">
+          {navigation.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <button
+                key={item.name}
+                className={`nav-item ${
+                  activeNav === item.name ? "active" : ""
+                }`}
+                onClick={() => handleNavigation(item.name)}
+              >
+                <Icon size={19} />
+                <span>{item.name}</span>
+                {item.name === "AI Agents" && (
+                  <span className="nav-count">18</span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="sidebar-label agents-label">YOUR AI AGENTS</div>
+
+        <div className="mini-agent-list">
+          {agents.slice(0, 5).map((agent) => {
+            const Icon = agent.icon;
+
+            return (
+              <button
+                className="mini-agent"
+                key={agent.id}
+                onClick={() => handleNavigation("AI Agents")}
+              >
+                <span className={`mini-agent-icon ${agent.color}`}>
+                  <Icon size={15} />
+                </span>
+                <span>{agent.name}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="sidebar-bottom">
+          <button className="nav-item">
+            <Settings size={19} />
+            <span>Settings</span>
+          </button>
+
+          <button className="nav-item">
+            <CircleHelp size={19} />
+            <span>Help & Support</span>
+          </button>
+
+          <div className="profile-card">
+            <div className="profile-avatar">U</div>
+            <div className="profile-info">
+              <strong>My Account</strong>
+              <span>Personal Workspace</span>
+            </div>
+            <ChevronDown size={16} />
+          </div>
+        </div>
+      </aside>
+
+      <main className="main-area">
+        <header className="topbar">
+          <div className="topbar-left">
+            <button
+              className="menu-button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open sidebar"
+            >
+              <Menu size={21} />
+            </button>
+            <div className="breadcrumb">
+              Workspace <span>/</span> <strong>{activeNav}</strong>
+            </div>
+          </div>
+
+          <div className="topbar-actions">
+            <div className="system-status">
+              <span className="status-dot" />
+              All systems ready
+            </div>
+            <button className="icon-button" aria-label="Notifications">
+              <Activity size={19} />
+            </button>
+            <div className="top-avatar">U</div>
+          </div>
+        </header>
+
+        <div className="page-content">
+          <section className="welcome-row">
+            <div>
+              <div className="eyebrow">
+                <Sparkles size={14} />
+                YOUR AI WORKSPACE
+              </div>
+              <h1>Welcome to HL AI</h1>
+              <p>
+                Your intelligent workspace. One platform, endless possibilities.
+              </p>
+            </div>
+
+            <button
+              className="primary-button"
+              onClick={() => handleNavigation("AI Chat")}
+            >
+              <Plus size={18} />
+              New Conversation
+            </button>
+          </section>
+
+          <section className="hero-banner">
+            <div className="hero-content">
+              <div className="hero-tag">
+                <Zap size={13} />
+                NEXT GENERATION AI
+              </div>
+              <h2>
+                Intelligence that
+                <br />
+                works <span>together.</span>
+              </h2>
+              <p>
+                Meet your AI team. Research, create, analyze and automate
+                your work with 18 specialized AI agents.
+              </p>
+              <button
+                className="hero-button"
+                onClick={() => handleNavigation("AI Agents")}
+              >
+                Explore AI Agents
+                <span>→</span>
+              </button>
+            </div>
+
+            <div className="hero-visual">
+              <div className="orbit orbit-one" />
+              <div className="orbit orbit-two" />
+              <div className="hero-core">
+                <Sparkles size={42} />
+              </div>
+              <div className="floating-icon floating-one">
+                <Brain size={20} />
+              </div>
+              <div className="floating-icon floating-two">
+                <Code2 size={20} />
+              </div>
+              <div className="floating-icon floating-three">
+                <Image size={20} />
+              </div>
+              <div className="floating-icon floating-four">
+                <Workflow size={20} />
+              </div>
+            </div>
+          </section>
+
+          <section className="stats-grid">
+            <div className="stat-card">
+              <div className="stat-top">
+                <span>Total AI Agents</span>
+                <div className="stat-icon purple">
+                  <Bot size={20} />
+                </div>
+              </div>
+              <h3>18</h3>
+              <p>Specialized AI agents</p>
+            </div>
+
+            <div className="stat-card">
+              <div className="stat-top">
+                <span>Workspace</span>
+                <div className="stat-icon blue">
+                  <FolderOpen size={20} />
+                </div>
+              </div>
+              <h3>01</h3>
+              <p>Personal workspace</p>
+            </div>
+
+            <div className="stat-card">
+              <div className="stat-top">
+                <span>Platform Status</span>
+                <div className="stat-icon green">
+                  <CheckCircle2 size={20} />
+                </div>
+              </div>
+              <h3 className="stat-ready">Ready</h3>
+              <p>Frontend is running</p>
+            </div>
+
+            <div className="stat-card">
+              <div className="stat-top">
+                <span>AI Categories</span>
+                <div className="stat-icon orange">
+                  <Activity size={20} />
+                </div>
+              </div>
+              <h3>12+</h3>
+              <p>Different capabilities</p>
+            </div>
+          </section>
+
+          <section className="agents-section" id="agents-section">
+            <div className="agent-toolbar">
+              <div>
+                <div className="section-eyebrow">YOUR INTELLIGENT TEAM</div>
+                <h2>AI Agents</h2>
+                <p>Explore your specialized AI assistants.</p>
+              </div>
+
+              <div className="agent-search">
+                <Search size={17} />
+                <input
+                  type="text"
+                  placeholder="Search AI agents..."
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                />
+                {searchQuery && (
+                  <button
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear search"
+                  >
+                    <X size={15} />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="agent-grid">
+              {filteredAgents.map((agent) => {
+                const Icon = agent.icon;
+
+                return (
+                  <article className="agent-card" key={agent.id}>
+                    <div className="agent-card-top">
+                      <div className={`agent-icon ${agent.color}`}>
+                        <Icon size={22} />
+                      </div>
+                      <span className="agent-status">
+                        <span />
+                        {agent.status}
+                      </span>
+                    </div>
+
+                    <h3>{agent.name}</h3>
+                    <p>{agent.description}</p>
+
+                    <div className="agent-card-bottom">
+                      <span className="agent-category">{agent.category}</span>
+                      <button
+                        className="agent-open"
+                        aria-label={`Open ${agent.name}`}
+                        onClick={() => handleNavigation("AI Agents")}
+                      >
+                        →
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {filteredAgents.length === 0 && (
+              <div className="empty-search">
+                <Search size={28} />
+                <h3>No agents found</h3>
+                <p>Try searching with another name or category.</p>
+              </div>
+            )}
+          </section>
+
+          <footer className="footer">
+            <span>© 2026 HL AI. All rights reserved.</span>
+            <span>
+              Built with <Sparkles size={13} /> AI
+            </span>
+          </footer>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default App;
